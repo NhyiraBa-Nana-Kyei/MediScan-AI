@@ -1,0 +1,282 @@
+[
+  {
+    "name": "Paracetamol",
+    "use": "Pain relief and fever reduction",
+    "image": "Paracetamol.webp",
+    "maxDose": "4g per day",
+    "sideEffects": ["Liver damage (with overdose)", "Nausea", "Rash"],
+    "price": 5.50
+  },
+  {
+    "name": "Ibuprofen",
+    "use": "Anti-inflammatory and pain relief",
+    "image": "ibuprofen.webp",
+    "maxDose": "1200mg per day",
+    "sideEffects": ["Stomach ulcers", "Kidney problems", "Nausea", "Heartburn"],
+    "price": 8.20
+  },
+  {
+    "name": "Amoxicillin",
+    "use": "Antibiotic for bacterial infections",
+    "image": "Amoxicillin.jpg",
+    "maxDose": "3000mg per day",
+    "sideEffects": ["Diarrhea", "Nausea", "Rash", "Allergic reaction"],
+    "price": 25.00
+  },
+  {
+    "name": "Aspirin",
+    "use": "Pain relief, fever reduction, and blood thinning",
+    "image": "Aspirin.jpg",
+    "maxDose": "4000mg per day",
+    "sideEffects": ["Stomach bleeding", "Nausea", "Ringing in ears", "Allergic reaction"],
+    "price": 4.80
+  },
+  {
+    "name": "Warfarin",
+    "use": "Blood thinner to prevent blood clots",
+    "image": "Warfarin.jpg",
+    "maxDose": "As prescribed",
+    "sideEffects": ["Bleeding", "Bruising", "Hair loss"],
+    "price": 45.00
+  },
+  {
+    "name": "Metformin",
+    "use": "Diabetes medication to control blood sugar",
+    "image": "Metformin.jpg",
+    "maxDose": "2000mg per day",
+    "sideEffects": ["Nausea", "Diarrhea", "Stomach upset"],
+    "price": 35.00
+  },
+  {
+    "name": "Omeprazole",
+    "use": "Proton pump inhibitor for acid reflux and ulcers",
+    "image": "Omeprazole.webp",
+    "maxDose": "40mg per day",
+    "sideEffects": ["Headache", "Stomach pain", "Diarrhea"],
+    "price": 28.50
+  },
+  {
+    "name": "Simvastatin",
+    "use": "Cholesterol-lowering medication",
+    "image": "Simvastatin.jpg",
+    "maxDose": "80mg per day",
+    "sideEffects": ["Muscle pain", "Liver problems", "Digestive issues"],
+    "price": 42.00
+  },
+  {
+    "name": "Lisinopril",
+    "use": "ACE inhibitor for high blood pressure",
+    "image": "Lisinopril.jpg",
+    "maxDose": "40mg per day",
+    "sideEffects": ["Cough", "Dizziness", "High potassium"],
+    "price": 38.00
+  },
+  {
+    "name": "Amlodipine",
+    "use": "Calcium channel blocker for high blood pressure",
+    "image": "Amlodipine.jpg",
+    "maxDose": "10mg per day",
+    "sideEffects": ["Swelling", "Dizziness", "Flushing"],
+    "price": 32.00
+  },
+  {
+    "name": "Atorvastatin",
+    "use": "Cholesterol-lowering medication",
+    "image": "Atorvastatin.jpg",
+    "maxDose": "80mg per day",
+    "sideEffects": ["Muscle pain", "Liver problems", "Digestive issues"],
+    "price": 55.00
+  },
+  {
+    "name": "Losartan",
+    "use": "Angiotensin receptor blocker for high blood pressure",
+    "image": "losartan.webp",
+    "maxDose": "100mg per day",
+    "sideEffects": ["Dizziness", "Back pain", "High potassium"],
+    "price": 48.00
+  },
+  {
+    "name": "Sertraline",
+    "use": "Selective serotonin reuptake inhibitor for depression",
+    "image": "Sertraline.jpg",
+    "maxDose": "200mg per day",
+    "sideEffects": ["Nausea", "Insomnia", "Sexual dysfunction"],
+    "price": 65.00
+  },
+  {
+    "name": "Albuterol",
+    "use": "Bronchodilator for asthma and breathing problems",
+    "image": "Albuterol.jpg",
+    "maxDose": "8 puffs per day",
+    "sideEffects": ["Tremor", "Nervousness", "Rapid heartbeat"],
+    "price": 75.00
+  },
+  {
+    "name": "Levothyroxine",
+    "use": "Thyroid hormone replacement therapy",
+    "image": "Levothyroxine.jpg",
+    "maxDose": "As prescribed",
+    "sideEffects": ["Heart palpitations (overdose)", "Weight loss", "Anxiety"],
+    "price": 52.00
+  },
+  {
+    "name": "Folic Acid",
+    "use": "Vitamin B9 supplement, used to treat or prevent low folate levels and anemia.",
+    "image": "Folic Acid.webp",
+    "maxDose": "1mg per day",
+    "sideEffects": ["Bitter taste", "Nausea", "Allergic reaction"],
+    "price": 12.00
+  },
+  {
+    "name": "Cafergot",
+    "use": "Used to treat migraine headaches (contains ergotamine and caffeine).",
+    "image": "Cafergot.jpg",
+    "maxDose": "6mg per attack, 10mg per week",
+    "sideEffects": ["Nausea", "Vomiting", "Numbness", "Muscle pain"],
+    "price": 85.00
+  },
+  {
+    "name": "Cetirizine",
+    "use": "Antihistamine for allergy relief.",
+    "image": "Cetirizine.jpg",
+    "maxDose": "10mg per day",
+    "sideEffects": ["Drowsiness", "Dry mouth", "Headache"],
+    "price": 18.00
+  },
+  {
+    "name": "Azithromycin",
+    "use": "Antibiotic for bacterial infections.",
+    "image": "Azithromycin.webp",
+    "maxDose": "500mg per day",
+    "sideEffects": ["Diarrhea", "Nausea", "Abdominal pain"],
+    "price": 95.00
+  },
+  {
+    "name": "Ciprofloxacin",
+    "use": "Antibiotic for bacterial infections.",
+    "image": "Ciprofloxacin.webp",
+    "maxDose": "1500mg per day",
+    "sideEffects": ["Nausea", "Diarrhea", "Tendon pain"],
+    "price": 68.00
+  },
+  {
+    "name": "Prednisone",
+    "use": "Corticosteroid for inflammation and immune suppression.",
+    "image": "Prednisone.webp",
+    "maxDose": "As prescribed",
+    "sideEffects": ["Weight gain", "Mood changes", "High blood sugar"],
+    "price": 22.00
+  },
+  {
+    "name": "Tramadol",
+    "use": "Pain relief (opioid analgesic).",
+    "image": "Tramadol.jpg",
+    "maxDose": "400mg per day",
+    "sideEffects": ["Drowsiness", "Nausea", "Constipation"],
+    "price": 78.00
+  },
+  {
+    "name": "Amiodarone",
+    "use": "Antiarrhythmic for heart rhythm problems.",
+    "image": "Amiodarone.webp",
+    "maxDose": "As prescribed",
+    "sideEffects": ["Thyroid problems", "Lung toxicity", "Liver issues"],
+    "price": 120.00
+  },
+  {
+    "name": "Metoprolol",
+    "use": "Beta-blocker for high blood pressure and heart issues.",
+    "image": "Metoprolol.jpg",
+    "maxDose": "400mg per day",
+    "sideEffects": ["Bradycardia", "Dizziness", "Fatigue"],
+    "price": 45.00
+  },
+  {
+    "name": "Hydrochlorothiazide",
+    "use": "Diuretic for high blood pressure and fluid retention.",
+    "image": "Hydrochlorothiazide.webp",
+    "maxDose": "50mg per day",
+    "sideEffects": ["Low potassium", "Dizziness", "Increased urination"],
+    "price": 15.00
+  },
+  {
+    "name": "Clopidogrel",
+    "use": "Antiplatelet to prevent blood clots.",
+    "image": "Clopidogrel.jpg",
+    "maxDose": "75mg per day",
+    "sideEffects": ["Bleeding", "Bruising", "Rash"],
+    "price": 88.00
+  },
+  {
+    "name": "Insulin",
+    "use": "Hormone for blood sugar control in diabetes.",
+    "image": "Insulin.png",
+    "maxDose": "As prescribed",
+    "sideEffects": ["Low blood sugar", "Weight gain", "Injection site reaction"],
+    "price": 150.00
+  },
+  {
+    "name": "Salbutamol",
+    "use": "Bronchodilator for asthma and COPD.",
+    "image": "Salbutamol.png",
+    "maxDose": "8 puffs per day",
+    "sideEffects": ["Tremor", "Nervousness", "Rapid heartbeat"],
+    "price": 65.00
+  },
+  {
+    "name": "Doxycycline",
+    "use": "Antibiotic for bacterial infections.",
+    "image": "Doxycycline.webp",
+    "maxDose": "200mg per day",
+    "sideEffects": ["Nausea", "Sun sensitivity", "Diarrhea"],
+    "price": 58.00
+  },
+  {
+    "name": "Loratadine",
+    "use": "Antihistamine for allergy relief.",
+    "image": "Loratadine.jpg",
+    "maxDose": "10mg per day",
+    "sideEffects": ["Drowsiness (rare)", "Headache", "Dry mouth"],
+    "price": 25.00
+  },
+  {
+    "name": "Ranitidine",
+    "use": "Reduces stomach acid (H2 blocker).",
+    "image": "Ranitidine.jpg",
+    "maxDose": "300mg per day",
+    "sideEffects": ["Headache", "Constipation", "Diarrhea"],
+    "price": 35.00
+  },
+  {
+    "name": "Nifedipine",
+    "use": "Calcium channel blocker for high blood pressure and angina.",
+    "image": "Nifedipine.webp",
+    "maxDose": "120mg per day",
+    "sideEffects": ["Swelling", "Dizziness", "Flushing"],
+    "price": 42.00
+  },
+  {
+    "name": "Enalapril",
+    "use": "ACE inhibitor for high blood pressure and heart failure.",
+    "image": "Enalapril.jpg",
+    "maxDose": "40mg per day",
+    "sideEffects": ["Cough", "Dizziness", "High potassium"],
+    "price": 38.00
+  },
+  {
+    "name": "Atenolol",
+    "use": "Beta-blocker for high blood pressure and heart issues.",
+    "image": "Atenolol.jpg",
+    "maxDose": "100mg per day",
+    "sideEffects": ["Bradycardia", "Fatigue", "Cold extremities"],
+    "price": 28.00
+  },
+  {
+    "name": "Gabapentin",
+    "use": "Used for nerve pain and seizures.",
+    "image": "Gabapentin.jpg_",
+    "maxDose": "3600mg per day",
+    "sideEffects": ["Drowsiness", "Dizziness", "Swelling"],
+    "price": 95.00
+  }
+]

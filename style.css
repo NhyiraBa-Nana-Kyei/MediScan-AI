@@ -1,0 +1,1088 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-image: url('pharmacy.jpg');
+  background-attachment: fixed;
+  background-size: 80%;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: #333;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.container {
+  max-width: 800px;
+  margin: 20px auto;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+h1 {
+  text-align: center;
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 40px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+  font-size: 1.3rem;
+  margin-bottom: 20px;
+  color: #4a5568;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+section {
+  margin-bottom: 40px;
+  padding: 25px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+section:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.input-group {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+  position: relative;
+}
+
+input[type="text"],
+input[type="time"] {
+  flex: 1;
+  min-width: 200px;
+  padding: 12px 16px;
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+input[type="text"]:focus,
+input[type="time"]:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  transform: translateY(-2px);
+}
+
+button {
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+.result-box {
+  margin-top: 15px;
+  padding: 15px;
+  background: linear-gradient(135deg, #f7fafc, #edf2f7);
+  border-left: 4px solid #667eea;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 20px;
+  transition: all 0.3s ease;
+}
+
+.result-box.success {
+  background: linear-gradient(135deg, #f0fff4, #e6fffa);
+  border-left-color: #48bb78;
+}
+
+.result-box.error {
+  background: linear-gradient(135deg, #fff5f5, #fed7d7);
+  border-left-color: #f56565;
+}
+
+.loading {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid #f3f3f3;
+  border-top: 3px solid #667eea;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-right: 10px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .container {
+    margin: 10px;
+    padding: 20px;
+  }
+  
+  h1 {
+    font-size: 1.8rem;
+  }
+  
+  .input-group {
+    flex-direction: column;
+  }
+  
+  input[type="text"],
+  input[type="time"] {
+    min-width: 100%;
+  }
+  
+  section {
+    padding: 20px;
+  }
+}
+
+/* Drug Image Styles */
+.drug-image-container {
+  display: none;
+  text-align: center;
+  margin: 15px 0;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 10px;
+  border: 1px solid rgba(102, 126, 234, 0.2);
+}
+
+.drug-image {
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  object-fit: cover;
+  background: white;
+}
+
+.drug-image:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.drug-image-small {
+  width: 60px;
+  height: 60px;
+}
+
+.drug-image-medium {
+  width: 100px;
+  height: 100px;
+}
+
+  .drug-image-large {
+    width: 150px;
+    height: 150px;
+  }
+  
+  /* Chatbot Styles */
+  .chat-container {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    border: 1px solid rgba(102, 126, 234, 0.2);
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  }
+  
+  .chat-header {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .chat-title {
+    font-weight: 600;
+    font-size: 14px;
+  }
+  
+  .chat-status {
+    font-size: 10px;
+    opacity: 0.9;
+  }
+  
+  .chat-messages {
+    height: 400px;
+    overflow-y: auto;
+    padding: 20px;
+    background: #f8fafc;
+  }
+  
+  .message {
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .user-message {
+    align-items: flex-end;
+  }
+  
+  .bot-message {
+    align-items: flex-start;
+  }
+  
+  .message-content {
+    max-width: 80%;
+    padding: 12px 16px;
+    border-radius: 18px;
+    font-size: 12px;
+    line-height: 1.4;
+    word-wrap: break-word;
+  }
+  
+  .user-message .message-content {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border-bottom-right-radius: 4px;
+  }
+  
+  .bot-message .message-content {
+    background: white;
+    color: #333;
+    border: 1px solid #e2e8f0;
+    border-bottom-left-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  .message-time {
+    font-size: 9px;
+    color: #888;
+    margin-top: 4px;
+    margin-left: 12px;
+  }
+  
+  .user-message .message-time {
+    margin-right: 12px;
+    text-align: right;
+  }
+  
+  .chat-input-container {
+    display: flex;
+    padding: 15px;
+    background: white;
+    border-top: 1px solid #e2e8f0;
+  }
+  
+  .chat-input-container input {
+    flex: 1;
+    padding: 12px 16px;
+    border: 2px solid #e2e8f0;
+    border-radius: 25px;
+    font-size: 12px;
+    margin-right: 10px;
+    transition: all 0.3s ease;
+  }
+  
+  .chat-input-container input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  }
+  
+  .chat-input-container button {
+    padding: 12px 20px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+  
+  .chat-input-container button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+  }
+  
+  .chat-input-container button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+  }
+  
+  .typing-indicator {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    border-bottom-left-radius: 4px;
+    max-width: 80%;
+    margin-bottom: 15px;
+  }
+  
+  .typing-dots {
+    display: flex;
+    gap: 4px;
+  }
+  
+  .typing-dot {
+    width: 8px;
+    height: 8px;
+    background: #667eea;
+    border-radius: 50%;
+    animation: typing 1.4s infinite ease-in-out;
+  }
+  
+  .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+  .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+  
+  @keyframes typing {
+    0%, 80%, 100% { transform: scale(0.8); opacity: 0.5; }
+    40% { transform: scale(1); opacity: 1; }
+  }
+  
+  .quick-replies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  
+  .quick-reply {
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 15px;
+    padding: 6px 12px;
+    font-size: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  
+  .quick-reply:hover {
+    background: #667eea;
+    color: white;
+    border-color: #667eea;
+  }
+  
+  /* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #5a67d8, #6b46c1);
+}
+
+.autocomplete-dropdown {
+  position: absolute;
+  background: #fff;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(102, 126, 234, 0.08);
+  z-index: 1000;
+  margin-top: 2px;
+  width: 100%;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.autocomplete-item {
+  padding: 10px 16px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: background 0.2s;
+}
+
+.autocomplete-item:hover, .autocomplete-item.active {
+  background: #e6f3ff;
+}
+
+.autocomplete-item.interaction-warning {
+  background-color: #fff5f5;
+  border-left: 3px solid #f56565;
+  color: #c53030;
+}
+
+.autocomplete-item.interaction-warning:hover {
+  background-color: #fed7d7;
+  color: #742a2a;
+}
+
+.autocomplete-item.interaction-positive {
+  background-color: #f0fff4;
+  border-left: 3px solid #48bb78;
+  color: #22543d;
+}
+
+.autocomplete-item.interaction-positive:hover {
+  background-color: #c6f6d5;
+  color: #1a4731;
+}
+
+.autocomplete-item.interaction-dangerous {
+  background-color: #ffebee !important;
+  color: #c62828 !important;
+  border-left: 3px solid #f44336 !important;
+  font-weight: bold !important;
+}
+
+.autocomplete-item.interaction-dangerous:hover {
+  background-color: #ffcdd2 !important;
+  color: #b71c1c !important;
+}
+
+/* Modal styles */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: auto;
+  background: rgba(0,0,0,0.35);
+}
+.modal-content {
+  background: #fff;
+  margin: 60px auto;
+  padding: 30px 24px 24px 24px;
+  border-radius: 16px;
+  width: 95%;
+  max-width: 420px;
+  position: relative;
+  box-shadow: 0 8px 32px rgba(102, 126, 234, 0.18);
+  animation: fadeIn 0.3s;
+}
+.close {
+  color: #888;
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.close:hover {
+  color: #667eea;
+}
+
+/* Card layout for drug info */
+.drug-card {
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 2px 12px rgba(102, 126, 234, 0.08);
+  padding: 18px 18px 12px 18px;
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: box-shadow 0.2s;
+}
+.drug-card img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+.drug-card .card-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.drug-card .card-use {
+  font-size: 1rem;
+  color: #555;
+  margin-bottom: 10px;
+}
+.drug-card .details-btn {
+  background: #667eea;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 7px 18px;
+  font-size: 15px;
+  cursor: pointer;
+  margin-bottom: 6px;
+  transition: background 0.2s;
+}
+.drug-card .details-btn:hover {
+  background: #5a67d8;
+}
+
+/* Recent drugs styles */
+.recent-drugs {
+  margin: 24px 0 0 0;
+  padding: 0 0 10px 0;
+}
+.recent-drugs-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.recent-drug-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.recent-drug-item {
+  background: #e6f3ff;
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.recent-drug-item:hover {
+  background: #667eea;
+  color: #fff;
+}
+
+/* Calendar styles */
+.calendar-container {
+  margin-top: 15px;
+  padding: 15px;
+  background: #f8fafc;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+}
+
+.calendar-day {
+  display: inline-block;
+  width: 40px;
+  height: 40px;
+  margin: 2px;
+  text-align: center;
+  line-height: 40px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.calendar-day.has-medication {
+  background: #667eea;
+  color: white;
+  border-color: #667eea;
+}
+
+.calendar-day:hover {
+  background: #5a67d8;
+  color: white;
+}
+
+/* History container */
+.history-container {
+  margin-top: 15px;
+  max-height: 200px;
+  overflow-y: auto;
+  background: #f8fafc;
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.history-item {
+  padding: 8px 12px;
+  margin-bottom: 8px;
+  background: white;
+  border-radius: 8px;
+  border-left: 4px solid #667eea;
+  font-size: 14px;
+}
+
+/* Profile container */
+.profile-container {
+  margin-top: 15px;
+  padding: 15px;
+  background: linear-gradient(135deg, #f7fafc, #edf2f7);
+  border-radius: 10px;
+  border-left: 4px solid #667eea;
+}
+
+.profile-item {
+  margin-bottom: 8px;
+  padding: 8px;
+  background: white;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+/* Interaction visualizer */
+.interaction-visual {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 15px 0;
+  padding: 15px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.drug-circle {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  font-size: 12px;
+  text-align: center;
+}
+
+.interaction-arrow {
+  font-size: 24px;
+  color: #667eea;
+}
+
+.risk-level {
+  padding: 8px 16px;
+  border-radius: 20px;
+  color: white;
+  font-weight: bold;
+  text-align: center;
+  margin: 10px 0;
+}
+
+.risk-low {
+  background: #48bb78;
+}
+
+.risk-medium {
+  background: #ed8936;
+}
+
+.risk-high {
+  background: #e53e3e;
+}
+
+/* Price comparison */
+.price-card {
+  background: white;
+  border-radius: 10px;
+  padding: 15px;
+  margin: 10px 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  border-left: 4px solid #667eea;
+}
+
+.price-header {
+  font-weight: bold;
+  color: #667eea;
+  margin-bottom: 8px;
+}
+
+.price-value {
+  font-size: 18px;
+  font-weight: bold;
+  color: #2d3748;
+}
+
+.price-savings {
+  color: #48bb78;
+  font-weight: bold;
+}
+
+/* Emergency info */
+.emergency-card {
+  background: linear-gradient(135deg, #fed7d7, #feb2b2);
+  border: 2px solid #e53e3e;
+  border-radius: 10px;
+  padding: 15px;
+  margin: 10px 0;
+}
+
+.emergency-number {
+  font-size: 20px;
+  font-weight: bold;
+  color: #e53e3e;
+  text-align: center;
+  margin: 10px 0;
+}
+
+/* Alternatives */
+.alternative-card {
+  background: white;
+  border-radius: 10px;
+  padding: 12px;
+  margin: 8px 0;
+  border-left: 4px solid #48bb78;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.alternative-name {
+  font-weight: bold;
+  color: #2d3748;
+  margin-bottom: 4px;
+}
+
+.alternative-info {
+  font-size: 14px;
+  color: #718096;
+}
+
+/* Custom side effect input */
+#customSideEffect {
+  display: none;
+}
+
+#sideEffectType:focus + #customSideEffect,
+#customSideEffect:focus {
+  display: inline-block;
+}
+
+/* Feedback buttons */
+.feedback-btn {
+  background: none;
+  border: 2px solid #667eea;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  margin: 0 5px;
+  cursor: pointer;
+  font-size: 18px;
+  transition: all 0.2s;
+}
+
+.feedback-btn:hover {
+  background: #667eea;
+  color: white;
+}
+
+/* Dark mode toggle */
+.dark-mode-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-size: 14px;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.dark-mode-toggle:hover {
+  background: #5a67d8;
+}
+
+/* Dark mode styles */
+.dark-mode {
+  background: #1a202c;
+  color: #e2e8f0;
+}
+
+.dark-mode .container {
+  background: #2d3748;
+}
+
+.dark-mode .result-box {
+  background: #4a5568;
+  color: #e2e8f0;
+}
+
+.dark-mode .drug-card {
+  background: #4a5568;
+  color: #e2e8f0;
+}
+
+.dark-mode .modal-content {
+  background: #2d3748;
+  color: #e2e8f0;
+}
+
+.dark-mode .autocomplete-dropdown {
+  background: #4a5568;
+  color: #e2e8f0;
+}
+
+.dark-mode .autocomplete-item:hover {
+  background: #667eea;
+}
+
+/* Pharmacy Locator */
+.pharmacy-container {
+  margin-top: 20px;
+}
+
+.pharmacy-summary {
+  margin-bottom: 20px;
+  padding: 15px;
+  background: var(--success-bg);
+  border-radius: 8px;
+  border-left: 4px solid var(--success-color);
+}
+
+.pharmacy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.pharmacy-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 20px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.pharmacy-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.pharmacy-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 15px;
+}
+
+.pharmacy-header h3 {
+  margin: 0;
+  color: var(--primary-color);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.pharmacy-rating {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.rating-text {
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+.pharmacy-address,
+.pharmacy-contact,
+.pharmacy-hours,
+.pharmacy-distance {
+  margin: 8px 0;
+  color: var(--text-color);
+  font-size: 0.95rem;
+}
+
+.pharmacy-contact a {
+  color: var(--primary-color);
+  text-decoration: none;
+}
+
+.pharmacy-contact a:hover {
+  text-decoration: underline;
+}
+
+.pharmacy-features {
+  margin: 15px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.feature-badge {
+  background: var(--primary-color);
+  color: white;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.pharmacy-services {
+  margin: 15px 0;
+}
+
+.service-badge {
+  background: var(--secondary-bg);
+  color: var(--text-color);
+  padding: 3px 6px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  margin-right: 5px;
+  margin-bottom: 5px;
+  display: inline-block;
+}
+
+.pharmacy-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.action-btn {
+  flex: 1;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+}
+
+.call-btn {
+  background: var(--success-color);
+  color: white;
+}
+
+.call-btn:hover {
+  background: var(--success-hover);
+}
+
+.directions-btn {
+  background: var(--primary-color);
+  color: white;
+}
+
+.directions-btn:hover {
+  background: var(--primary-hover);
+}
+
+/* Responsive pharmacy grid */
+@media (max-width: 768px) {
+  .pharmacy-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .pharmacy-card {
+    padding: 15px;
+  }
+  
+  .pharmacy-header {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .pharmacy-actions {
+    flex-direction: column;
+  }
+}
+
+/* Lifestyle Advice Styles */
+.advice-section {
+  margin: 15px 0;
+  padding: 20px;
+  background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+  border-radius: 15px;
+  border-left: 4px solid #48bb78;
+}
+
+.advice-section h3 {
+  color: #2d3748;
+  margin-bottom: 20px;
+  font-size: 1.4rem;
+  text-align: center;
+}
+
+.advice-section h4 {
+  color: #4a5568;
+  margin: 20px 0 10px 0;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.advice-section ul {
+  margin: 10px 0;
+  padding-left: 20px;
+}
+
+.advice-section li {
+  margin: 8px 0;
+  line-height: 1.5;
+  color: #2d3748;
+}
+
+.advice-section li:before {
+  content: "•";
+  color: #48bb78;
+  font-weight: bold;
+  display: inline-block;
+  width: 1em;
+  margin-left: -1em;
+}
+
+/* Responsive design for advice sections */
+@media (max-width: 768px) {
+  .advice-section {
+    padding: 15px;
+    margin: 10px 0;
+  }
+  
+  .advice-section h3 {
+    font-size: 1.2rem;
+  }
+  
+  .advice-section h4 {
+    font-size: 1rem;
+  }
+}

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediScan AI - Smart Drug Management</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <h1>MediScan <span style="background: linear-gradient(135deg, #667eea, #764ba2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">AI</span></h1>
+
+    <!-- Drug Verification with AI Feedback -->
+    <section class="fade-in">
+      <h2>🔍 Drug Verification & AI Feedback</h2>
+      <div class="input-group">
+        <input type="text" id="verifyInput" placeholder="Enter drug name..." />
+        <button onclick="verifyDrug()">Verify & Get AI Advice</button>
+      </div>
+      <div id="verifyImageContainer" class="drug-image-container"></div>
+      <div id="verifyResult" class="result-box"></div>
+    </section>
+
+    <!-- Drug Interaction -->
+    <section class="fade-in">
+      <h2>⚠️ Drug Interaction Checker</h2>
+      <div class="input-group">
+        <input type="text" id="drugA" placeholder="Drug A" />
+        <input type="text" id="drugB" placeholder="Drug B" />
+        <button onclick="checkInteraction()">Check Interaction</button>
+      </div>
+      <div id="interactionImageContainer" class="drug-image-container"></div>
+      <div id="interactionResult" class="result-box"></div>
+    </section>
+
+    <!-- Reminder -->
+    <section class="fade-in">
+      <h2>⏰ Set Medication Reminder</h2>
+      <div class="input-group">
+        <input type="text" id="reminderDrug" placeholder="Drug name" />
+        <input type="time" id="reminderTime" />
+        <button onclick="setReminder()">Set Reminder</button>
+      </div>
+      <div id="reminderImageContainer" class="drug-image-container"></div>
+      <div id="reminderStatus" class="result-box"></div>
+    </section>
+
+
+
+    <!-- Drug Interaction Visualizer -->
+    <section class="fade-in">
+      <h2>🔗 Drug Interaction Visualizer</h2>
+      <div class="input-group">
+        <input type="text" id="interactionDrugA" placeholder="Drug A" />
+        <input type="text" id="interactionDrugB" placeholder="Drug B" />
+        <button onclick="visualizeInteraction()">Visualize Interaction</button>
+      </div>
+      <div id="visualizerImageContainer" class="drug-image-container"></div>
+      <div id="interactionVisualizer" class="result-box"></div>
+    </section>
+
+    <!-- Medication Schedule Planner -->
+    <section class="fade-in">
+      <h2>📅 Medication Schedule Planner</h2>
+      <div class="input-group">
+        <input type="text" id="scheduleDrug" placeholder="Drug name" />
+        <input type="time" id="scheduleTime" />
+        <select id="scheduleFrequency">
+          <option value="daily">Daily</option>
+          <option value="twice">Twice Daily</option>
+          <option value="three">Three Times Daily</option>
+          <option value="weekly">Weekly</option>
+        </select>
+        <button onclick="addToSchedule()">Add to Schedule</button>
+      </div>
+      <div id="scheduleImageContainer" class="drug-image-container"></div>
+      <div id="scheduleResult" class="result-box"></div>
+      <div id="scheduleCalendar" class="calendar-container"></div>
+    </section>
+
+    <!-- Side Effect Tracker -->
+    <section class="fade-in">
+      <h2>📊 Side Effect Tracker</h2>
+      <div class="input-group">
+        <input type="text" id="trackDrug" placeholder="Drug name" oninput="updateSideEffectOptions()" />
+        <select id="sideEffectType" onchange="toggleCustomSideEffect()">
+          <option value="">Select a drug first...</option>
+        </select>
+        <input type="text" id="customSideEffect" placeholder="Custom side effect" style="display:none;" />
+        <button onclick="logSideEffect()">Log Side Effect</button>
+      </div>
+      <div id="sideEffectImageContainer" class="drug-image-container"></div>
+      <div id="sideEffectResult" class="result-box"></div>
+      <div id="sideEffectHistory" class="history-container"></div>
+    </section>
+
+    <!-- Drug Price Comparison -->
+    <section class="fade-in">
+      <h2>💰 Drug Price Comparison</h2>
+      <div class="input-group">
+        <input type="text" id="priceDrug" placeholder="Enter drug name..." />
+        <button onclick="comparePrices()">Compare Prices</button>
+      </div>
+      <div id="priceImageContainer" class="drug-image-container"></div>
+      <div id="priceResult" class="result-box"></div>
+    </section>
+
+    <!-- Emergency Information -->
+    <section class="fade-in">
+      <h2>🚨 Emergency Information</h2>
+      <div class="input-group">
+        <input type="text" id="emergencyDrug" placeholder="Drug name (optional)" />
+        <button onclick="showEmergencyInfo()">Get Emergency Info</button>
+      </div>
+      <div id="emergencyImageContainer" class="drug-image-container"></div>
+      <div id="emergencyResult" class="result-box"></div>
+    </section>
+
+    <!-- Drug Alternatives Finder -->
+    <section class="fade-in">
+      <h2>🔄 Drug Alternatives Finder</h2>
+      <div class="input-group">
+        <input type="text" id="alternativeDrug" placeholder="Enter drug name..." />
+        <button onclick="findAlternatives()">Find Alternatives</button>
+      </div>
+      <div id="alternativesImageContainer" class="drug-image-container"></div>
+      <div id="alternativesResult" class="result-box"></div>
+    </section>
+
+    <!-- Pharmacy Locator -->
+    <section class="fade-in">
+      <h2>🏥 Pharmacy Locator</h2>
+      <div class="input-group">
+        <input type="text" id="locationInput" placeholder="Enter your location or address..." />
+        <select id="pharmacyFilter">
+          <option value="all">All Pharmacies</option>
+          <option value="campus">Campus Pharmacies</option>
+          <option value="24h">24-Hour Pharmacies</option>
+          <option value="drive-thru">Drive-Thru Pharmacies</option>
+          <option value="hospital">Hospital Pharmacies</option>
+        </select>
+        <button onclick="findPharmacies()">Find Pharmacies</button>
+      </div>
+      <div id="pharmacyResult" class="result-box"></div>
+      <div id="pharmacyList" class="pharmacy-container"></div>
+    </section>
+
+    <!-- Drug Lifestyle & Dietary Advice -->
+    <section class="fade-in">
+      <h2>🥗 Drug Lifestyle & Dietary Advice</h2>
+      <div class="input-group">
+        <input type="text" id="lifestyleDrug" placeholder="Enter drug name for lifestyle advice..." />
+        <button onclick="getLifestyleAdvice()">Get Lifestyle Advice</button>
+      </div>
+      <div id="lifestyleImageContainer" class="drug-image-container"></div>
+      <div id="lifestyleResult" class="result-box"></div>
+    </section>
+
+    <!-- AI Chatbot -->
+    <section class="fade-in">
+      <h2>🤖 AI Medication Assistant</h2>
+      <div class="chat-container">
+        <div class="chat-header">
+          <span class="chat-title">MediScan AI Assistant</span>
+          <span class="chat-status">Online</span>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+          <div class="message bot-message">
+            <div class="message-content">
+              👋 Hello! I'm your AI medication assistant. I can help you with:
+              <ul>
+                <li>Drug interactions and side effects</li>
+                <li>Dosage questions and timing</li>
+                <li>Medication safety concerns</li>
+                <li>General health advice</li>
+              </ul>
+              <strong>⚠️ Important:</strong> I provide general information only. Always consult your healthcare provider for medical advice.
+            </div>
+            <div class="message-time">Just now</div>
+          </div>
+        </div>
+        <div class="chat-input-container">
+          <input type="text" id="chatInput" placeholder="Ask me about your medications..." />
+          <button onclick="sendChatMessage()" id="sendButton">Send</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="recentDrugs" class="recent-drugs"></div>
+
+    <div id="drugDetailsModal" class="modal" style="display:none;">
+      <div class="modal-content">
+        <span class="close" id="closeModal">&times;</span>
+        <div id="modalDrugContent"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
